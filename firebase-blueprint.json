@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "ProfileConfig": {
+      "title": "Profile Configuration",
+      "description": "Public portfolio owner profile, headline, bio, social links, and resume link.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "position": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "statusLabel": { "type": "string", "maxLength": 100 },
+        "heroHeading": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "heroSubheading": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "intro": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "careerGoal": { "type": "string", "maxLength": 600 },
+        "aboutStory": { "type": "string", "maxLength": 4000 },
+        "frontendHighlight": { "type": "string", "maxLength": 600 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "githubUsername": { "type": "string", "maxLength": 80 },
+        "linkedinUrl": { "type": "string", "maxLength": 400 },
+        "resumeUrl": { "type": "string", "maxLength": 500 },
+        "resumeFilename": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "title", "position", "heroHeading", "heroSubheading", "intro", "email", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "Portfolio Project",
+      "description": "A featured machine learning, generative AI, or software project.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortSummary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "problemStatement": { "type": "string", "maxLength": 1600 },
+        "solution": { "type": "string", "maxLength": 2000 },
+        "datasetInfo": { "type": "string", "maxLength": 300 },
+        "highlights": { "type": "array", "description": "Up to 10 concise technical highlights" },
+        "technologies": { "type": "array", "description": "Up to 16 technologies" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 400 },
+        "liveDemoUrl": { "type": "string", "maxLength": 400 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "shortSummary", "published", "featured", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SkillItem": {
+      "title": "Technical Skill",
+      "description": "Technology grouped by engineering category and honest proficiency stage.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": {
+          "type": "string",
+          "enum": ["Programming", "Machine Learning", "AI & Generative AI", "Frontend", "Backend & Tools"]
+        },
+        "proficiency": {
+          "type": "string",
+          "enum": ["Learned", "Practicing", "Exploring"]
+        },
+        "description": { "type": "string", "maxLength": 260 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "proficiency", "published", "sortOrder", "updatedAt"]
+    },
+    "LearningUpdate": {
+      "title": "Learning Log Update",
+      "description": "Ongoing exploration update or completed topic in the Learning Lab.",
+      "type": "object",
+      "properties": {
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Completed", "Studying"] },
+        "resourceUrl": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topic", "date", "description", "category", "status", "published", "createdAt", "updatedAt"]
+    },
+    "JourneyMilestone": {
+      "title": "Journey Milestone",
+      "description": "Timeline entry shown in the About Me section.",
+      "type": "object",
+      "properties": {
+        "period": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "focus": { "type": "string", "maxLength": 120 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["period", "title", "description", "published", "sortOrder", "updatedAt"]
+    },
+    "EducationItem": {
+      "title": "Education Record",
+      "description": "Academic degree, institution, graduation year, coursework, and achievements.",
+      "type": "object",
+      "properties": {
+        "degree": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "institution": { "type": "string", "maxLength": 180 },
+        "graduationYear": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "coursework": { "type": "array", "description": "Up to 20 coursework items" },
+        "achievements": { "type": "array", "description": "Up to 12 academic achievements" },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["degree", "published", "sortOrder", "updatedAt"]
+    },
+    "CertificationItem": {
+      "title": "Certification Record",
+      "description": "Coursework certificate or additional verified learning credential.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "issuer": { "type": "string", "maxLength": 140 },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "credentialUrl": { "type": "string", "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 600 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "published", "sortOrder", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "Contact Inquiry",
+      "description": "Inbound message submitted via the public contact form (PII restricted to admins).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "Admin Account Record",
+      "description": "Authorized admin UID entry used by Firestore security rules.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/ProfileConfig" },
+      "description": "Portfolio profile settings (main document at /profile/main)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Featured and draft portfolio projects."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillItem" },
+      "description": "Categorized technical skills and proficiency stage."
+    },
+    "/learningUpdates/{updateId}": {
+      "schema": { "$ref": "#/entities/LearningUpdate" },
+      "description": "Learning Lab activity feed updates."
+    },
+    "/journey/{itemId}": {
+      "schema": { "$ref": "#/entities/JourneyMilestone" },
+      "description": "About Me learning timeline milestones."
+    },
+    "/education/{eduId}": {
+      "schema": { "$ref": "#/entities/EducationItem" },
+      "description": "Academic education records."
+    },
+    "/certifications/{certId}": {
+      "schema": { "$ref": "#/entities/CertificationItem" },
+      "description": "Certifications and additional learning credentials."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact form submissions (admin-only read/update/delete)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized portfolio administrator accounts."
+    }
+  }
+}
